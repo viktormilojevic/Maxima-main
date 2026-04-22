@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxima — Boje & Dekoracije</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --gold: #E8A020;
+            --gold-light: #F5C55A;
+            --gold-dark: #B87D10;
+            --ink: #141210;
+            --warm-white: #FDFAF5;
+            --cream: #F5EDD8;
+            --stone: #C8B89A;
+            --muted: #7A6E62;
+            --surface: #FFFFFF;
+            --card-bg: #FEFCF8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--warm-white);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: rgba(253, 250, 245, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(232, 160, 32, 0.15);
+            padding: 0.9rem 0;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            transition: box-shadow 0.3s;
+        }
+        .navbar.scrolled { box-shadow: 0 4px 40px rgba(20,18,16,0.1); }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold) !important;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+        .navbar-brand span { color: var(--ink); }
+
+        .nav-link {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink) !important;
+            padding: 0.5rem 1rem !important;
+            position: relative;
+            transition: color 0.25s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 1rem; right: 1rem;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.25s ease;
+        }
+        .nav-link:hover { color: var(--gold-dark) !important; }
+        .nav-link:hover::after { transform: scaleX(1); }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--ink) !important;
+            border-radius: 2px;
+            padding: 0.45rem 1.2rem !important;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            transition: background 0.25s, transform 0.2s;
+        }
+        .nav-cta:hover { background: var(--gold-dark); transform: translateY(-1px); }
+        .nav-cta::after { display: none; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            background: var(--ink);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg-stripes {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                -55deg,
+                transparent,
+                transparent 60px,
+                rgba(232,160,32,0.04) 60px,
+                rgba(232,160,32,0.04) 61px
+            );
+        }
+
+        .hero-paint-blob {
+            position: absolute;
+            right: -60px; top: 50%;
+            transform: translateY(-50%);
+            width: 55vw;
+            height: 90vh;
+            background: var(--gold);
+            clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%, 5% 50%);
+            opacity: 0.9;
+            animation: blobPulse 6s ease-in-out infinite;
+        }
+        @keyframes blobPulse {
+            0%, 100% { clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%, 5% 50%); }
+            50% { clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%, 8% 48%); }
+        }
+
+        .hero-overlay-img {
+            position: absolute;
+            right: 0; top: 0; bottom: 0;
+            width: 55vw;
+            background: url('https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=1200&q=80') center/cover no-repeat;
+            mix-blend-mode: multiply;
+            opacity: 0.35;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 6rem 0 4rem;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.8s 0.1s both;
+        }
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.0;
+            color: var(--warm-white);
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.8s 0.2s both;
+        }
+        .hero-title em {
+            font-style: normal;
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--stone);
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 440px;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.8s 0.3s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeUp 0.8s 0.4s both;
+        }
+
+        .btn-primary-gold {
+            background: var(--gold);
+            color: var(--ink);
+            border: none;
+            padding: 0.9rem 2.2rem;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+        }
+        .btn-primary-gold:hover {
+            background: var(--gold-dark);
+            color: var(--ink);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(232,160,32,0.4);
+        }
+
+        .btn-ghost-light {
+            background: transparent;
+            color: var(--warm-white);
+            border: 1.5px solid rgba(253,250,245,0.3);
+            padding: 0.9rem 2.2rem;
+            font-weight: 500;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: border-color 0.25s, background 0.25s;
+        }
+        .btn-ghost-light:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(232,160,32,0.06);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            animation: fadeUp 0.8s 0.5s both;
+        }
+        .stat-item { color: var(--warm-white); }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--stone);
+            margin-top: 0.3rem;
+        }
+
+        /* ── SCROLL INDICATOR ── */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--stone);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            animation: fadeIn 1s 1s both;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollDrop 1.5s ease-in-out infinite;
+        }
+        @keyframes scrollDrop {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            51% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* ── COLOR PALETTE STRIP ── */
+        .palette-strip {
+            display: flex;
+            height: 8px;
+        }
+        .palette-strip span {
+            flex: 1;
+            transition: flex 0.3s;
+        }
+        .palette-strip:hover span:hover { flex: 4; }
+
+        /* ── SECTION HEADER ── */
+        .section-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .section-eyebrow::before {
+            content: '';
+            width: 30px; height: 2px;
+            background: var(--gold);
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        /* ── PRODUCTS ── */
+        .products-section {
+            background: var(--warm-white);
+            padding: 7rem 0;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(200,184,154,0.25);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(.17,.67,.35,1.2), box-shadow 0.35s;
+            cursor: pointer;
+            height: 100%;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(20,18,16,0.12);
+        }
+        .product-card:hover .product-img-wrap::after { opacity: 1; }
+        .product-card:hover .product-cta { opacity: 1; transform: translateY(0); }
+
+        .product-img-wrap {
+            position: relative;
+            height: 220px;
+            background: var(--cream);
+            overflow: hidden;
+        }
+        .product-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+        .product-img-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(20,18,16,0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: var(--gold);
+            color: var(--ink);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.7rem;
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .product-cta {
+            position: absolute;
+            bottom: 1rem; left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--gold);
+            color: var(--ink);
+            border: none;
+            padding: 0.5rem 1.3rem;
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .product-body {
+            padding: 1.5rem;
+        }
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+        .product-desc {
+            font-size: 0.83rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .product-tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .product-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border: 1px solid var(--stone);
+            color: var(--muted);
+            border-radius: 2px;
+        }
+
+        /* ── COLOR SHOWCASE ── */
+        .colors-section {
+            background: var(--ink);
+            padding: 7rem 0;
+        }
+
+        .color-swatch-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+        @media (max-width: 768px) {
+            .color-swatch-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .color-swatch {
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            transition: flex 0.3s;
+            overflow: hidden;
+        }
+        .color-swatch:hover { transform: scaleY(1.05); }
+        .color-swatch-label {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1rem 0.75rem 0.75rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .color-swatch:hover .color-swatch-label { opacity: 1; }
+
+        /* ── FEATURES ── */
+        .features-section {
+            background: var(--cream);
+            padding: 7rem 0;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 2rem;
+            background: var(--warm-white);
+            border-radius: 4px;
+            border: 1px solid rgba(200,184,154,0.3);
+            height: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(20,18,16,0.08);
+        }
+
+        .feature-icon {
+            width: 52px; height: 52px;
+            background: var(--gold);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--ink);
+        }
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+        .feature-text {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* ── BLOG ── */
+        .blog-section {
+            background: var(--warm-white);
+            padding: 7rem 0;
+        }
+
+        .blog-card {
+            border: 1px solid rgba(200,184,154,0.25);
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--card-bg);
+            height: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 50px rgba(20,18,16,0.1);
+        }
+        .blog-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            filter: saturate(0.8);
+            transition: filter 0.3s, transform 0.4s;
+        }
+        .blog-card:hover .blog-img { filter: saturate(1); transform: scale(1.03); }
+        .blog-img-wrap { overflow: hidden; }
+        .blog-body { padding: 1.5rem; }
+        .blog-cat {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 0.5rem;
+        }
+        .blog-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 0.6rem;
+        }
+        .blog-excerpt {
+            font-size: 0.83rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .blog-meta {
+            font-size: 0.72rem;
+            color: var(--stone);
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ── MIX CENTER ── */
+        .mix-section {
+            background: var(--gold);
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .mix-section::before {
+            content: 'MIX';
+            position: absolute;
+            right: -2rem; top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 20rem;
+            font-weight: 900;
+            color: rgba(20,18,16,0.06);
+            line-height: 1;
+            pointer-events: none;
+        }
+        .mix-section .section-eyebrow { color: rgba(20,18,16,0.6); }
+        .mix-section .section-eyebrow::before { background: var(--ink); }
+        .mix-section .section-title { color: var(--ink); }
+        .mix-section p { color: rgba(20,18,16,0.7); }
+
+        .mix-card {
+            background: rgba(20,18,16,0.08);
+            border: 1px solid rgba(20,18,16,0.12);
+            border-radius: 4px;
+            padding: 1.5rem;
+            transition: background 0.3s;
+        }
+        .mix-card:hover { background: rgba(20,18,16,0.15); }
+        .mix-card-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+        .mix-card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .mix-card-text { font-size: 0.85rem; color: rgba(20,18,16,0.65); }
+
+        /* ── NEWSLETTER ── */
+        .newsletter-section {
+            background: var(--ink);
+            padding: 5rem 0;
+        }
+        .newsletter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 900;
+            color: var(--warm-white);
+        }
+        .newsletter-title em { font-style: normal; color: var(--gold); }
+        .newsletter-sub { font-size: 0.9rem; color: var(--stone); margin-top: 0.5rem; }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+            max-width: 480px;
+            border: 1px solid rgba(253,250,245,0.15);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .newsletter-form input {
+            flex: 1;
+            background: rgba(253,250,245,0.06);
+            border: none;
+            padding: 1rem 1.2rem;
+            color: var(--warm-white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            outline: none;
+        }
+        .newsletter-form input::placeholder { color: var(--stone); }
+        .newsletter-form button {
+            background: var(--gold);
+            border: none;
+            padding: 1rem 1.5rem;
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.25s;
+            white-space: nowrap;
+        }
+        .newsletter-form button:hover { background: var(--gold-dark); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #0D0B0A;
+            padding: 4rem 0 2rem;
+            color: var(--stone);
+        }
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+        .footer-tagline {
+            font-size: 0.83rem;
+            color: var(--muted);
+            margin-top: 0.4rem;
+            line-height: 1.6;
+        }
+        .footer-heading {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--warm-white);
+            margin-bottom: 1.2rem;
+        }
+        .footer-link {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--muted);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s;
+        }
+        .footer-link:hover { color: var(--gold); }
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        .social-btn {
+            width: 38px; height: 38px;
+            border: 1px solid rgba(200,184,154,0.2);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: border-color 0.25s, color 0.25s, background 0.25s;
+        }
+        .social-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(232,160,32,0.08);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(200,184,154,0.1);
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ── UTILS ── */
+        .text-gold { color: var(--gold); }
+        .bg-gold { background: var(--gold); }
+
+        @media (max-width: 768px) {
+            .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+            .color-swatch { height: 130px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PALETTE STRIP -->
+<div class="palette-strip" aria-hidden="true">
+    <span style="background:#E8C4A0"></span>
+    <span style="background:#D4A574"></span>
+    <span style="background:#B8860B"></span>
+    <span style="background:#E8A020"></span>
+    <span style="background:#F5C55A"></span>
+    <span style="background:#A0C4A0"></span>
+    <span style="background:#7BAFC8"></span>
+    <span style="background:#C8A0C0"></span>
+    <span style="background:#E87060"></span>
+    <span style="background:#6080C8"></span>
+    <span style="background:#A8B8C8"></span>
+    <span style="background:#D4C8A0"></span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="#">MAXIMA</a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="#products">Proizvodi</a></li>
+                <li class="nav-item"><a class="nav-link" href="#colors">Boje</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">MaxiDecor</a></li>
+                <li class="nav-item"><a class="nav-link" href="#mix">Mix Centri</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item ms-lg-2">
+                    <a class="nav-link nav-cta" href="akademija.html">Akademija</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-bg-stripes"></div>
+    <div class="hero-paint-blob"></div>
+    <div class="hero-overlay-img"></div>
+
+    <div class="container hero-content">
+        <div class="row">
+            <div class="col-lg-7">
+                <p class="hero-eyebrow">Srpski lider u bojama</p>
+                <h1 class="hero-title">
+                    Vreme je za<br>
+                    <em>novo lice</em>
+                    vašeg doma
+                </h1>
+                <p class="hero-sub">
+                    Otkrijte hiljade MAXIMIX nijansi i transformišite 
+                    svaki prostor u umetničko delo. Kvalitet koji traje.
+                </p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn-primary-gold">
+                        Istraži proizvode <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="#colors" class="btn-ghost-light">
+                        <i class="bi bi-palette"></i> Bira boje
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">2000+</span>
+                        <span class="stat-label">Nijansi boja</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">30+</span>
+                        <span class="stat-label">Godina iskustva</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Mix centara</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <span>Skrolujte</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+    <div class="container">
+        <div class="row align-items-end mb-5">
+            <div class="col-lg-7 reveal">
+                <p class="section-eyebrow">Istaknuto</p>
+                <h2 class="section-title">Proizvodi<br>meseca</h2>
+            </div>
+            <div class="col-lg-5 text-lg-end mt-3 mt-lg-0 reveal reveal-delay-1">
+                <a href="#" class="btn-primary-gold">
+                    Svi proizvodi <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-1">
+                <div class="product-card" onclick="window.location='colorplast.html'">
+                    <div class="product-img-wrap">
+                        <img src="proizvod1.jpg" alt="ColorPlast" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#E8C4A0,#D4A574)'">
+                        <span class="product-badge">Bestseler</span>
+                        <button class="product-cta" onclick="window.location='colorplast.html'">Saznaj više</button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-name" onclick="window.location='colorplast.html'" style="cursor:pointer;">ColorPlast</div>
+                        <div class="product-desc">Plastična boja za unutrašnje zidove visokog sjaja i otpornosti.</div>
+                        <div class="product-tags">
+                            <span class="product-tag">Unutrašnja</span>
+                            <span class="product-tag">Visok sjaj</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-2">
+                <div class="product-card" onclick="window.location='maxidecor.html'">
+                    <div class="product-img-wrap">
+                        <img src="proizvod2.jpg" alt="MaxiDecor-Aura" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#A8C4D0,#7BAFC8)'">
+                        <span class="product-badge">Novo</span>
+                        <button class="product-cta" onclick="window.location='maxidecor.html'">Saznaj više</button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-name" onclick="window.location='maxidecor.html'" style="cursor:pointer;">MaxiDecor-Aura</div>
+                        <div class="product-desc">Dekorativna boja sa efektom svilene teksture za ekskluzivne enterijere.</div>
+                        <div class="product-tags">
+                            <span class="product-tag">Dekorativna</span>
+                            <span class="product-tag">Tekstura</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-3">
+                <div class="product-card" onclick="window.location='maxidis.html'">
+                    <div class="product-img-wrap">
+                        <img src="proizvod3.jpg" alt="MaxiDis" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#C8D4A8,#A0C4A0)'">
+                        <button class="product-cta" onclick="window.location='maxidis.html'">Saznaj više</button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-name" onclick="window.location='maxidis.html'" style="cursor:pointer;">MaxiDis</div>
+                        <div class="product-desc">Disperziona boja idealna za pripremu i finišovanje površina.</div>
+                        <div class="product-tags">
+                            <span class="product-tag">Priprema</span>
+                            <span class="product-tag">Ekonomična</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-4">
+                <div class="product-card" onclick="window.location='roloacril.html'">
+                    <div class="product-img-wrap">
+                        <img src="proizvod4.jpg" alt="RoloAkril" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#D4C0E0,#C8A0C0)'">
+                        <button class="product-cta" onclick="window.location='roloacril.html'">Saznaj više</button>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-name" onclick="window.location='roloacril.html'" style="cursor:pointer;">RoloAkril</div>
+                        <div class="product-desc">Akrilna boja za spoljašnje površine, otporna na UV i atmosferske uslove.</div>
+                        <div class="product-tags">
+                            <span class="product-tag">Spoljašnja</span>
+                            <span class="product-tag">UV zaštita</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COLOR SHOWCASE -->
+<section class="colors-section" id="colors">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-7 reveal">
+                <p class="section-eyebrow" style="color:var(--gold);">
+                    <span style="background:var(--gold);display:inline-block;width:30px;height:2px;"></span>
+                    MAXIMIX Palete
+                </p>
+                <h2 class="section-title" style="color:var(--warm-white);">Hiljade boja.<br>Jedna vizija.</h2>
+            </div>
+            <div class="col-lg-5 d-flex align-items-end mt-3 mt-lg-0 reveal reveal-delay-1">
+                <p style="color:var(--stone);font-size:0.9rem;line-height:1.7;">
+                    Naš MAXIMIX sistem mešanja boja omogućava vam da kreirate 
+                    savršenu nijansu — direktno u prodavnici, za svega nekoliko minuta.
+                </p>
+            </div>
+        </div>
+
+        <div class="color-swatch-grid reveal">
+            <div class="color-swatch" style="background:#F2E6D0">
+                <div class="color-swatch-label">Warm Linen</div>
+            </div>
+            <div class="color-swatch" style="background:#D4956A">
+                <div class="color-swatch-label">Terracotta</div>
+            </div>
+            <div class="color-swatch" style="background:#8B4513">
+                <div class="color-swatch-label">Mahogany</div>
+            </div>
+            <div class="color-swatch" style="background:#4A7C59">
+                <div class="color-swatch-label">Forest Sage</div>
+            </div>
+            <div class="color-swatch" style="background:#2C5F8A">
+                <div class="color-swatch-label">Ocean Depth</div>
+            </div>
+            <div class="color-swatch" style="background:#E8A020">
+                <div class="color-swatch-label">Golden Hour</div>
+            </div>
+            <div class="color-swatch" style="background:#C9B8E8">
+                <div class="color-swatch-label">Lavender Mist</div>
+            </div>
+            <div class="color-swatch" style="background:#FF6B6B">
+                <div class="color-swatch-label">Coral Blush</div>
+            </div>
+            <div class="color-swatch" style="background:#1A1A2E">
+                <div class="color-swatch-label">Midnight</div>
+            </div>
+            <div class="color-swatch" style="background:#A8C5A0">
+                <div class="color-swatch-label">Mint Breeze</div>
+            </div>
+            <div class="color-swatch" style="background:#F5C55A">
+                <div class="color-swatch-label">Sunflower</div>
+            </div>
+            <div class="color-swatch" style="background:#8BBDCC">
+                <div class="color-swatch-label">Sky Wash</div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 reveal reveal-delay-1">
+            <a href="#" class="btn-primary-gold">
+                <i class="bi bi-palette2"></i> Istraži sve nijanse
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES / WHY MAXIMA -->
+<section class="features-section" id="features">
+    <div class="container">
+        <div class="text-center mb-5 reveal">
+            <p class="section-eyebrow justify-content-center">Zašto Maxima</p>
+            <h2 class="section-title">Kvalitet koji govori sam za sebe</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+                    <div class="feature-title">Provereni kvalitet</div>
+                    <div class="feature-text">Svi naši proizvodi prolaze strogu kontrolu kvaliteta i ispunjavaju EU standarde.</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="bi bi-droplet-half"></i></div>
+                    <div class="feature-title">Eco Friendly</div>
+                    <div class="feature-text">Niske emisije VOC jedinjenja — bezbedan za porodicu, decu i kućne ljubimce.</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="bi bi-geo-alt"></i></div>
+                    <div class="feature-title">500+ Mix centara</div>
+                    <div class="feature-text">Mreža mix centara širom Srbije — savršena boja uvek nadohvat ruke.</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal reveal-delay-4">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="bi bi-mortarboard"></i></div>
+                    <div class="feature-title">Maxima Akademija</div>
+                    <div class="feature-text">Besplatne obuke za majstore i entuzijaste — naučite tehnike profesionalaca.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MIX CENTRI -->
+<section class="mix-section" id="mix">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 reveal">
+                <p class="section-eyebrow">Mreža prodaje</p>
+                <h2 class="section-title mb-3">Mix centri<br>blizu vas</h2>
+                <p class="mb-4" style="font-size:0.95rem;line-height:1.7;">
+                    U svakom MAXIMA Mix centru, stručno osoblje pomoći će vam da 
+                    izaberete savršenu boju i izmiksuje je za vas na licu mesta.
+                </p>
+                <a href="#" class="btn-primary-gold" style="background:var(--ink);color:var(--gold);">
+                    <i class="bi bi-map"></i> Pronađi mix centar
+                </a>
+            </div>
+            <div class="col-lg-7 reveal reveal-delay-2">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="mix-card">
+                            <div class="mix-card-icon">🎨</div>
+                            <div class="mix-card-title">Mešanje u prodavnici</div>
+                            <div class="mix-card-text">Vaša tačna nijansa za 5 minuta</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mix-card">
+                            <div class="mix-card-icon">📱</div>
+                            <div class="mix-card-title">Online konfigurator</div>
+                            <div class="mix-card-text">Vizualizujte boju pre kupovine</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mix-card">
+                            <div class="mix-card-icon">🚚</div>
+                            <div class="mix-card-title">Dostava na adresu</div>
+                            <div class="mix-card-text">Brza isporuka širom Srbije</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mix-card">
+                            <div class="mix-card-icon">👨‍🎓</div>
+                            <div class="mix-card-title">Stručni savet</div>
+                            <div class="mix-card-text">Besplatne konsultacije sa timom</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-section" id="blog">
+    <div class="container">
+        <div class="row align-items-end mb-5">
+            <div class="col-lg-7 reveal">
+                <p class="section-eyebrow">Saveti & Inspiracija</p>
+                <h2 class="section-title">Maxima blog</h2>
+            </div>
+            <div class="col-lg-5 text-lg-end mt-3 mt-lg-0 reveal reveal-delay-1">
+                <a href="#" class="btn-primary-gold">
+                    Svi tekstovi <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4 reveal reveal-delay-1">
+                <div class="blog-card" onclick="window.location='blog.html'" style="cursor:pointer;">
+                    <div class="blog-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="" class="blog-img">
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-cat">Saveti</div>
+                        <div class="blog-title">Kako odabrati pravu boju za svaku prostoriju</div>
+                        <div class="blog-excerpt">Psihologija boja u enterijeru — naučite koje nijanse stvaraju opuštenost, energiju ili fokus.</div>
+                        <div class="blog-meta">
+                            <i class="bi bi-clock"></i> 5 min čitanja · Apr 2026
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-2">
+                <div class="blog-card" onclick="window.location='blog.html'" style="cursor:pointer;">
+                    <div class="blog-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1556909211-36987daf7b4d?w=600&q=80" alt="" class="blog-img">
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-cat">Dekoracija</div>
+                        <div class="blog-title">5 trendova u dekorativnim premazima za 2026.</div>
+                        <div class="blog-excerpt">Betonski efekti, metalik završnici i organiske teksture dominiraju ovogodišnjim trendovima.</div>
+                        <div class="blog-meta">
+                            <i class="bi bi-clock"></i> 7 min čitanja · Mar 2026
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-3">
+                <div class="blog-card" onclick="window.location='blog.html'" style="cursor:pointer;">
+                    <div class="blog-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=600&q=80" alt="" class="blog-img">
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-cat">DIY</div>
+                        <div class="blog-title">Priprema zidova za krečenje: korak po korak</div>
+                        <div class="blog-excerpt">Dobra priprema je 80% posla. Otkrijte koje korake nikako ne smete preskočiti.</div>
+                        <div class="blog-meta">
+                            <i class="bi bi-clock"></i> 4 min čitanja · Mar 2026
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 reveal">
+                <h2 class="newsletter-title">Budite <em>uvek u toku</em><br>sa Maxima novostima</h2>
+                <p class="newsletter-sub mt-2">Saveti, trendovi i ekskluzivne ponude — direktno u vaš inbox.</p>
+            </div>
+            <div class="col-lg-6 reveal reveal-delay-2">
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Vaša email adresa...">
+                    <button type="button">
+                        Prijavite se <i class="bi bi-send"></i>
+                    </button>
+                </div>
+                <p style="font-size:0.72rem;color:var(--muted);margin-top:0.75rem;">
+                    <i class="bi bi-lock"></i> Vaši podaci su zaštićeni. Odjava je moguća u bilo kom trenutku.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="footer-brand">MAXIMA</div>
+                <div class="footer-tagline mt-2">
+                    Lider u proizvodnji boja i dekorativnih premaza u Srbiji.<br>
+                    Kvalitet koji transformiše prostor.
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+                    <a href="#" class="social-btn"><i class="bi bi-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="col-sm-4 col-lg-2">
+                <div class="footer-heading">Proizvodi</div>
+                <a href="#" class="footer-link">ColorPlast</a>
+                <a href="#" class="footer-link">MaxiDecor</a>
+                <a href="#" class="footer-link">MaxiDis</a>
+                <a href="#" class="footer-link">RoloAkril</a>
+                <a href="#" class="footer-link">MAXIMIX</a>
+            </div>
+            <div class="col-sm-4 col-lg-2">
+                <div class="footer-heading">Kompanija</div>
+                <a href="#" class="footer-link">O nama</a>
+                <a href="#" class="footer-link">Akademija</a>
+                <a href="#" class="footer-link">Blog</a>
+                <a href="#" class="footer-link">Karijere</a>
+                <a href="#" class="footer-link">Kontakt</a>
+            </div>
+            <div class="col-sm-4 col-lg-4">
+                <div class="footer-heading">Kontakt</div>
+                <p style="font-size:0.88rem;color:var(--muted);line-height:2;">
+                    <i class="bi bi-geo-alt text-gold"></i> Beograd, Srbija<br>
+                    <i class="bi bi-telephone text-gold"></i> +381 11 123 4567<br>
+                    <i class="bi bi-envelope text-gold"></i> info@maxima.rs<br>
+                    <i class="bi bi-clock text-gold"></i> Pon–Pet: 08:00–16:30
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 Maxima. Sva prava zadržana.</span>
+            <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+                <a href="#" style="color:var(--muted);text-decoration:none;font-size:0.78rem;">Politika privatnosti</a>
+                <a href="#" style="color:var(--muted);text-decoration:none;font-size:0.78rem;">Uslovi korišćenja</a>
+                <a href="#" style="color:var(--muted);text-decoration:none;font-size:0.78rem;">Kolačići</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- FLOATING CALCULATOR BUTTON -->
+<button id="calcFab" onclick="openCalc()" title="Kalkulator boje" style="
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 2000;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 50px;
+    padding: 0.85rem 1.6rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(232,160,32,0.45);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+">
+    <i class="bi bi-calculator" style="font-size:1.1rem;"></i>
+    Kalkulator boje
+</button>
+
+<!-- CALCULATOR MODAL BACKDROP -->
+<div id="calcBackdrop" onclick="closeCalc()" style="
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(20,18,16,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 3000;
+    opacity: 0;
+    transition: opacity 0.3s;
+"></div>
+
+<!-- CALCULATOR MODAL -->
+<div id="calcModal" style="
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -48%) scale(0.95);
+    z-index: 3001;
+    width: min(520px, 94vw);
+    background: var(--warm-white);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(20,18,16,0.35);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+">
+    <!-- Header -->
+    <div style="background: var(--ink); padding: 1.5rem 1.8rem; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+            <div style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:0.35rem;">MAXIMA ALAT</div>
+            <div style="font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--warm-white); line-height:1.1;">Kalkulator količine boje</div>
+        </div>
+        <button onclick="closeCalc()" style="background:rgba(253,250,245,0.08); border:1px solid rgba(253,250,245,0.15); color:var(--stone); border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1rem; flex-shrink:0; transition:background 0.2s;">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <!-- Body -->
+    <div style="padding: 1.8rem;">
+
+        <!-- Step 1: Room inputs -->
+        <div style="margin-bottom:1.2rem;">
+            <label style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:0.5rem;">Dimenzije prostorije</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.6rem;">
+                <div>
+                    <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.3rem;">Dužina (m)</div>
+                    <input type="number" id="cDuzina" min="0.1" step="0.1" placeholder="npr. 4.5" oninput="calcResult()" style="width:100%; padding:0.6rem 0.75rem; border:1.5px solid var(--stone); border-radius:3px; font-family:'DM Sans',sans-serif; font-size:0.9rem; background:var(--card-bg); color:var(--ink); outline:none; transition:border-color 0.2s;">
+                </div>
+                <div>
+                    <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.3rem;">Širina (m)</div>
+                    <input type="number" id="cSirina" min="0.1" step="0.1" placeholder="npr. 3.5" oninput="calcResult()" style="width:100%; padding:0.6rem 0.75rem; border:1.5px solid var(--stone); border-radius:3px; font-family:'DM Sans',sans-serif; font-size:0.9rem; background:var(--card-bg); color:var(--ink); outline:none; transition:border-color 0.2s;">
+                </div>
+                <div>
+                    <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.3rem;">Visina (m)</div>
+                    <input type="number" id="cVisina" min="0.1" step="0.1" placeholder="npr. 2.7" oninput="calcResult()" style="width:100%; padding:0.6rem 0.75rem; border:1.5px solid var(--stone); border-radius:3px; font-family:'DM Sans',sans-serif; font-size:0.9rem; background:var(--card-bg); color:var(--ink); outline:none; transition:border-color 0.2s;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Oduzimanja -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:1.2rem;">
+            <div>
+                <label style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:0.5rem;">Oduzimanja</label>
+                <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.3rem;">Broj vrata</div>
+                <input type="number" id="cVrata" min="0" step="1" value="1" oninput="calcResult()" style="width:100%; padding:0.6rem 0.75rem; border:1.5px solid var(--stone); border-radius:3px; font-family:'DM Sans',sans-serif; font-size:0.9rem; background:var(--card-bg); color:var(--ink); outline:none;">
+            </div>
+            <div>
+                <label style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:transparent; display:block; margin-bottom:0.5rem;">-</label>
+                <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.3rem;">Broj prozora</div>
+                <input type="number" id="cProzori" min="0" step="1" value="1" oninput="calcResult()" style="width:100%; padding:0.6rem 0.75rem; border:1.5px solid var(--stone); border-radius:3px; font-family:'DM Sans',sans-serif; font-size:0.9rem; background:var(--card-bg); color:var(--ink); outline:none;">
+            </div>
+        </div>
+
+        <!-- Površine za bojenje -->
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.2rem;">
+            <label style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); width:100%; margin-bottom:0.2rem;">Bojiti</label>
+            <label id="lbZidovi" onclick="toggleSurface('zidovi')" style="display:flex; align-items:center; gap:0.4rem; padding:0.45rem 0.9rem; border:1.5px solid var(--gold); border-radius:20px; font-size:0.78rem; font-weight:600; color:var(--ink); background:var(--gold); cursor:pointer; transition:all 0.2s; user-select:none;">
+                <i class="bi bi-check2" id="icZidovi"></i> Zidovi
+            </label>
+            <label id="lbPlafon" onclick="toggleSurface('plafon')" style="display:flex; align-items:center; gap:0.4rem; padding:0.45rem 0.9rem; border:1.5px solid var(--stone); border-radius:20px; font-size:0.78rem; font-weight:600; color:var(--muted); background:transparent; cursor:pointer; transition:all 0.2s; user-select:none;">
+                <i class="bi bi-square" id="icPlafon"></i> Plafon
+            </label>
+        </div>
+
+        <!-- Proizvod i slojevi -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:1.2rem;">
+            <div>
+                <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem;">Proizvod</div>
+                <select id="cProizvod" onchange="calcResult()" style="width:100%; padding:0.6rem 0.75rem; border:1.5px solid var(--stone); border-radius:3px; font-family:'DM Sans',sans-serif; font-size:0.88rem; background:var(--card-bg); color:var(--ink); outline:none; cursor:pointer;">
+                    <option value="8,450">ColorPlast (8 m²/L) — 450 RSD/L</option>
+                    <option value="6,580">MaxiDecor-Aura (6 m²/L) — 580 RSD/L</option>
+                    <option value="10,320">MaxiDis (10 m²/L) — 320 RSD/L</option>
+                    <option value="7,520">RoloAkril (7 m²/L) — 520 RSD/L</option>
+                    <option value="9,390">MAXIMIX Premium (9 m²/L) — 390 RSD/L</option>
+                </select>
+            </div>
+            <div>
+                <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem;">Broj slojeva</div>
+                <select id="cSlojevi" onchange="calcResult()" style="width:100%; padding:0.6rem 0.75rem; border:1.5px solid var(--stone); border-radius:3px; font-family:'DM Sans',sans-serif; font-size:0.88rem; background:var(--card-bg); color:var(--ink); outline:none; cursor:pointer;">
+                    <option value="1">1 sloj</option>
+                    <option value="2" selected>2 sloja (preporučeno)</option>
+                    <option value="3">3 sloja</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Cena po litru (custom override) -->
+        <div style="margin-bottom:1.5rem;">
+            <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem;">
+                Vaša cena po litru (RSD) &nbsp;<span style="font-weight:400;font-size:0.72rem;color:var(--stone);">— opciono, ovde unesite svoju cenu</span>
+            </div>
+            <input type="number" id="cCena" min="0" step="10" placeholder="Ostavite prazno za cenu iz liste" oninput="calcResult()" style="width:100%; padding:0.6rem 0.75rem; border:1.5px solid var(--stone); border-radius:3px; font-family:'DM Sans',sans-serif; font-size:0.9rem; background:var(--card-bg); color:var(--ink); outline:none;">
+        </div>
+
+        <!-- RESULT PANEL -->
+        <div id="calcResultBox" style="background:var(--ink); border-radius:4px; padding:1.4rem 1.6rem; display:none;">
+            <div style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--stone); margin-bottom:1rem;">Rezultat kalkulacije</div>
+
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem; margin-bottom:1rem;">
+                <div style="background:rgba(253,250,245,0.06); border-radius:3px; padding:0.9rem 0.75rem; text-align:center;">
+                    <div style="font-size:0.65rem; color:var(--stone); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.4rem;">Površina</div>
+                    <div id="rPovrsina" style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--warm-white); line-height:1;">—</div>
+                    <div style="font-size:0.7rem; color:var(--muted); margin-top:0.2rem;">m²</div>
+                </div>
+                <div style="background:rgba(232,160,32,0.15); border-radius:3px; padding:0.9rem 0.75rem; text-align:center;">
+                    <div style="font-size:0.65rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.4rem;">Boja (litara)</div>
+                    <div id="rLitara" style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--gold); line-height:1;">—</div>
+                    <div style="font-size:0.7rem; color:rgba(232,160,32,0.6); margin-top:0.2rem;">L</div>
+                </div>
+                <div style="background:rgba(253,250,245,0.06); border-radius:3px; padding:0.9rem 0.75rem; text-align:center;">
+                    <div style="font-size:0.65rem; color:var(--stone); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.4rem;">Ukupna cena</div>
+                    <div id="rCena" style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--warm-white); line-height:1;">—</div>
+                    <div style="font-size:0.7rem; color:var(--muted); margin-top:0.2rem;">RSD</div>
+                </div>
+            </div>
+
+            <div id="rDetalji" style="font-size:0.78rem; color:var(--stone); line-height:1.7; border-top:1px solid rgba(200,184,154,0.15); padding-top:0.9rem;"></div>
+        </div>
+
+        <div id="calcHint" style="text-align:center; padding:1.2rem; color:var(--muted); font-size:0.83rem;">
+            <i class="bi bi-arrow-up-circle" style="font-size:1.3rem; color:var(--stone); display:block; margin-bottom:0.4rem;"></i>
+            Unesite dimenzije prostorije da biste videli rezultat
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="javascript.js"></script>
+<script>
+    const surfaces = { zidovi: true, plafon: false };
+
+    function toggleSurface(s) {
+        surfaces[s] = !surfaces[s];
+        const label = document.getElementById('lb' + s.charAt(0).toUpperCase() + s.slice(1));
+        const icon  = document.getElementById('ic' + s.charAt(0).toUpperCase() + s.slice(1));
+        if (surfaces[s]) {
+            label.style.background = 'var(--gold)';
+            label.style.borderColor = 'var(--gold)';
+            label.style.color = 'var(--ink)';
+            icon.className = 'bi bi-check2';
+        } else {
+            label.style.background = 'transparent';
+            label.style.borderColor = 'var(--stone)';
+            label.style.color = 'var(--muted)';
+            icon.className = 'bi bi-square';
+        }
+        calcResult();
+    }
+
+    function calcResult() {
+        const d = parseFloat(document.getElementById('cDuzina').value);
+        const s = parseFloat(document.getElementById('cSirina').value);
+        const v = parseFloat(document.getElementById('cVisina').value);
+        if (!d || !s || !v) {
+            document.getElementById('calcResultBox').style.display = 'none';
+            document.getElementById('calcHint').style.display = 'block';
+            return;
+        }
+
+        const vrata   = parseInt(document.getElementById('cVrata').value) || 0;
+        const prozori = parseInt(document.getElementById('cProzori').value) || 0;
+        const slojevi = parseInt(document.getElementById('cSlojevi').value);
+        const prodVal = document.getElementById('cProizvod').value.split(',');
+        const pokriv  = parseFloat(prodVal[0]);
+        const defaultCena = parseFloat(prodVal[1]);
+        const customCena  = parseFloat(document.getElementById('cCena').value);
+        const cenaPoL = (!isNaN(customCena) && customCena > 0) ? customCena : defaultCena;
+
+        let povrsina = 0;
+        if (surfaces.zidovi) {
+            const perimatar = 2 * (d + s);
+            let zidovi = perimatar * v;
+            zidovi -= vrata * 1.9;
+            zidovi -= prozori * 1.4;
+            povrsina += Math.max(0, zidovi);
+        }
+        if (surfaces.plafon) {
+            povrsina += d * s;
+        }
+
+        if (povrsina <= 0) {
+            document.getElementById('calcResultBox').style.display = 'none';
+            document.getElementById('calcHint').style.display = 'block';
+            return;
+        }
+
+        const ukupnoPovrsina = povrsina * slojevi;
+        const litara = ukupnoPovrsina / pokriv;
+        const ukupnaCena = litara * cenaPoL;
+
+        document.getElementById('rPovrsina').textContent = povrsina.toFixed(1);
+        document.getElementById('rLitara').textContent   = Math.ceil(litara);
+        document.getElementById('rCena').textContent     = Math.round(ukupnaCena).toLocaleString('sr-RS');
+
+        const detStr = [];
+        if (surfaces.zidovi) detStr.push(`Zidovi: ${(2*(d+s)*v - vrata*1.9 - prozori*1.4).toFixed(1)} m²`);
+        if (surfaces.plafon) detStr.push(`Plafon: ${(d*s).toFixed(1)} m²`);
+        detStr.push(`${slojevi} sloj${slojevi === 1 ? '' : slojevi < 5 ? 'a' : 'eva'} × ${pokriv} m²/L`);
+        detStr.push(`Cena: ${cenaPoL.toLocaleString('sr-RS')} RSD/L`);
+        document.getElementById('rDetalji').innerHTML = detStr.join(' &nbsp;·&nbsp; ');
+
+        document.getElementById('calcResultBox').style.display = 'block';
+        document.getElementById('calcHint').style.display = 'none';
+    }
+
+    function openCalc() {
+        const backdrop = document.getElementById('calcBackdrop');
+        const modal    = document.getElementById('calcModal');
+        backdrop.style.display = 'block';
+        modal.style.display    = 'block';
+        requestAnimationFrame(() => {
+            backdrop.style.opacity = '1';
+            modal.style.opacity    = '1';
+            modal.style.transform  = 'translate(-50%, -50%) scale(1)';
+        });
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCalc() {
+        const backdrop = document.getElementById('calcBackdrop');
+        const modal    = document.getElementById('calcModal');
+        backdrop.style.opacity = '0';
+        modal.style.opacity    = '0';
+        modal.style.transform  = 'translate(-50%, -48%) scale(0.95)';
+        setTimeout(() => {
+            backdrop.style.display = 'none';
+            modal.style.display    = 'none';
+            document.body.style.overflow = '';
+        }, 300);
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCalc(); });
+
+    const fab = document.getElementById('calcFab');
+    fab.addEventListener('mouseenter', () => { fab.style.transform = 'translateY(-3px)'; fab.style.boxShadow = '0 14px 40px rgba(232,160,32,0.55)'; fab.style.background = 'var(--gold-dark)'; });
+    fab.addEventListener('mouseleave', () => { fab.style.transform = ''; fab.style.boxShadow = '0 8px 32px rgba(232,160,32,0.45)'; fab.style.background = 'var(--gold)'; });
+    // Navbar scroll effect
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>

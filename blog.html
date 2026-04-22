@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — Maxima</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root{--gold:#E8A020;--gold-dark:#B87D10;--ink:#141210;--warm-white:#FDFAF5;--cream:#F5EDD8;--stone:#C8B89A;--muted:#7A6E62;--card-bg:#FEFCF8;}
+        *{margin:0;padding:0;box-sizing:border-box;} html{scroll-behavior:smooth;}
+        body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--ink);overflow-x:hidden;}
+        .palette-strip{display:flex;height:6px;} .palette-strip span{flex:1;}
+        .navbar{background:rgba(253,250,245,0.95);backdrop-filter:blur(18px);border-bottom:1px solid rgba(232,160,32,0.15);padding:0.9rem 0;position:fixed;top:0;left:0;right:0;z-index:1000;transition:box-shadow 0.3s;}
+        .navbar.scrolled{box-shadow:0 4px 40px rgba(20,18,16,0.1);}
+        .navbar-brand{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold)!important;text-decoration:none;letter-spacing:-0.02em;}
+        .nav-link{font-size:0.78rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink)!important;padding:0.5rem 1rem!important;position:relative;transition:color 0.25s;}
+        .nav-link::after{content:'';position:absolute;bottom:0;left:1rem;right:1rem;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.25s;}
+        .nav-link:hover{color:var(--gold-dark)!important;} .nav-link:hover::after{transform:scaleX(1);}
+        .nav-cta{background:var(--gold);color:var(--ink)!important;border-radius:2px;padding:0.45rem 1.2rem!important;font-weight:700;} .nav-cta::after{display:none;}
+
+        /* BLOG HERO */
+        .blog-hero{background:var(--ink);padding:10rem 0 5rem;position:relative;overflow:hidden;}
+        .blog-hero::before{content:'BLOG';position:absolute;right:-2rem;top:50%;transform:translateY(-50%);font-family:'Playfair Display',serif;font-size:16rem;font-weight:900;color:rgba(232,160,32,0.05);line-height:1;pointer-events:none;}
+        .hero-eyebrow{font-size:0.7rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;animation:fadeUp 0.8s both;}
+        .hero-eyebrow::before{content:'';width:35px;height:2px;background:var(--gold);display:block;}
+        .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5rem);font-weight:900;color:var(--warm-white);line-height:1;animation:fadeUp 0.8s 0.1s both;}
+        .hero-title em{font-style:normal;color:var(--gold);}
+        .hero-sub{font-size:1rem;color:var(--stone);font-weight:300;line-height:1.75;max-width:500px;margin-top:1.2rem;animation:fadeUp 0.8s 0.2s both;}
+
+        /* FILTER TABS */
+        .filter-bar{background:var(--warm-white);padding:2rem 0;border-bottom:1px solid rgba(200,184,154,0.2);position:sticky;top:70px;z-index:100;}
+        .filter-btn{background:transparent;border:1.5px solid rgba(200,184,154,0.4);color:var(--muted);padding:0.45rem 1.1rem;font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;border-radius:20px;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+        .filter-btn.active,.filter-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+
+        /* FEATURED POST */
+        .featured-card{background:var(--card-bg);border:1px solid rgba(200,184,154,0.25);border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ink);display:block;transition:transform 0.3s,box-shadow 0.3s;}
+        .featured-card:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(20,18,16,0.12);color:var(--ink);}
+        .featured-img{height:420px;object-fit:cover;width:100%;filter:saturate(0.85);transition:filter 0.3s,transform 0.4s;}
+        .featured-card:hover .featured-img{filter:saturate(1);transform:scale(1.02);}
+        .featured-img-wrap{overflow:hidden;position:relative;}
+        .featured-cat{position:absolute;top:1.2rem;left:1.2rem;background:var(--gold);color:var(--ink);font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.35rem 0.8rem;border-radius:2px;}
+        .featured-body{padding:2rem;}
+        .featured-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;line-height:1.25;margin-bottom:0.75rem;}
+        .featured-excerpt{font-size:0.9rem;color:var(--muted);line-height:1.75;}
+        .featured-meta{font-size:0.75rem;color:var(--stone);margin-top:1.2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+
+        /* BLOG CARDS */
+        .blog-card{background:var(--card-bg);border:1px solid rgba(200,184,154,0.25);border-radius:4px;overflow:hidden;text-decoration:none;color:var(--ink);display:block;height:100%;transition:transform 0.3s,box-shadow 0.3s;}
+        .blog-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(20,18,16,0.1);color:var(--ink);}
+        .blog-img{height:200px;object-fit:cover;width:100%;filter:saturate(0.8);transition:filter 0.3s,transform 0.4s;}
+        .blog-card:hover .blog-img{filter:saturate(1);transform:scale(1.04);}
+        .blog-img-wrap{overflow:hidden;position:relative;}
+        .blog-cat-badge{position:absolute;bottom:0.8rem;left:0.8rem;background:var(--gold);color:var(--ink);font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:2px;}
+        .blog-body{padding:1.4rem;}
+        .blog-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;line-height:1.3;margin-bottom:0.6rem;}
+        .blog-excerpt{font-size:0.82rem;color:var(--muted);line-height:1.65;}
+        .blog-meta{font-size:0.72rem;color:var(--stone);margin-top:1rem;display:flex;align-items:center;gap:0.5rem;}
+
+        /* NEWSLETTER */
+        .newsletter-bar{background:var(--gold);padding:4rem 0;}
+        .newsletter-bar h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--ink);}
+        .nl-form{display:flex;gap:0;max-width:440px;border-radius:3px;overflow:hidden;border:none;}
+        .nl-form input{flex:1;padding:0.9rem 1.2rem;border:none;font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;background:#fff;}
+        .nl-form button{background:var(--ink);color:var(--gold);border:none;padding:0.9rem 1.5rem;font-weight:700;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:opacity 0.2s;}
+        .nl-form button:hover{opacity:0.85;}
+
+        footer{background:#0D0B0A;padding:4rem 0 2rem;color:var(--stone);}
+        .footer-brand{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gold);}
+        .footer-heading{font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm-white);margin-bottom:1.2rem;}
+        .footer-link{display:block;font-size:0.88rem;color:var(--muted);text-decoration:none;margin-bottom:0.5rem;transition:color 0.2s;} .footer-link:hover{color:var(--gold);}
+        .social-btn{width:38px;height:38px;border:1px solid rgba(200,184,154,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:1rem;transition:all 0.25s;} .social-btn:hover{border-color:var(--gold);color:var(--gold);}
+        .footer-bottom{border-top:1px solid rgba(200,184,154,0.1);margin-top:3rem;padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:0.78rem;color:var(--muted);}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+        .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;} .reveal.visible{opacity:1;transform:translateY(0);}
+        .reveal-delay-1{transition-delay:0.1s;} .reveal-delay-2{transition-delay:0.2s;} .reveal-delay-3{transition-delay:0.3s;}
+        .text-gold{color:var(--gold);}
+    </style>
+</head>
+<body>
+<div class="palette-strip" aria-hidden="true">
+    <span style="background:#E8C4A0"></span><span style="background:#D4A574"></span>
+    <span style="background:#B8860B"></span><span style="background:#E8A020"></span>
+    <span style="background:#F5C55A"></span><span style="background:#A0C4A0"></span>
+    <span style="background:#7BAFC8"></span><span style="background:#C8A0C0"></span>
+    <span style="background:#E87060"></span><span style="background:#6080C8"></span>
+    <span style="background:#A8B8C8"></span><span style="background:#D4C8A0"></span>
+</div>
+<nav class="navbar navbar-expand-lg" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">MAXIMA</a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="index.html#products">Proizvodi</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#colors">Boje</a></li>
+                <li class="nav-item"><a class="nav-link" href="maxidecor.html">MaxiDecor</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#mix">Mix Centri</a></li>
+                <li class="nav-item"><a class="nav-link active" href="blog.html" style="color:var(--gold)!important;">Blog</a></li>
+                <li class="nav-item ms-lg-2"><a class="nav-link nav-cta" href="akademija.html">Akademija</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="blog-hero">
+    <div class="container">
+        <p class="hero-eyebrow">Saveti & Inspiracija</p>
+        <h1 class="hero-title">Maxima <em>Blog</em></h1>
+        <p class="hero-sub">Stručni saveti za bojenje, trendovi u dekoraciji, DIY vodiči i sve što trebate znati o bojama — na jednom mestu.</p>
+    </div>
+</section>
+
+<div class="filter-bar">
+    <div class="container">
+        <div class="d-flex gap-2 flex-wrap">
+            <button class="filter-btn active">Sve</button>
+            <button class="filter-btn">Saveti</button>
+            <button class="filter-btn">Dekoracija</button>
+            <button class="filter-btn">DIY</button>
+            <button class="filter-btn">Trendovi</button>
+            <button class="filter-btn">Profesionalno</button>
+        </div>
+    </div>
+</div>
+
+<section style="padding:5rem 0;background:var(--warm-white);">
+    <div class="container">
+        <!-- FEATURED -->
+        <div class="row mb-5 reveal">
+            <div class="col-12">
+                <a href="blog-post.html" class="featured-card">
+                    <div class="row g-0">
+                        <div class="col-lg-6">
+                            <div class="featured-img-wrap" style="height:100%;">
+                                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80" alt="" class="featured-img" style="height:100%;min-height:350px;">
+                                <span class="featured-cat">Saveti</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 d-flex align-items-center">
+                            <div class="featured-body">
+                                <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:0.5rem;">&#9733; Istaknuti članak</div>
+                                <div class="featured-title">Kako odabrati pravu boju za svaku prostoriju — kompletan vodič</div>
+                                <div class="featured-excerpt">Psihologija boja u enterijeru je nauka sama za sebe. Naučite koje nijanse stvaraju opuštenost u spavaćoj sobi, energiju u radnoj sobi i apetit u kuhinji — uz praktične primere i preporuke naših eksperata.</div>
+                                <div class="featured-meta">
+                                    <span><i class="bi bi-person"></i> Ana Marković</span>
+                                    <span><i class="bi bi-clock"></i> 8 min čitanja</span>
+                                    <span><i class="bi bi-calendar3"></i> Apr 2026</span>
+                                </div>
+                                <div style="margin-top:1.5rem;display:inline-flex;align-items:center;gap:0.5rem;font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-dark);">
+                                    Pročitaj članak <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- GRID -->
+        <div class="row g-4">
+            <div class="col-md-4 reveal reveal-delay-1">
+                <a href="blog-post.html" class="blog-card">
+                    <div class="blog-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1556909211-36987daf7b4d?w=600&q=80" alt="" class="blog-img">
+                        <span class="blog-cat-badge">Trendovi</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-title">5 trendova u dekorativnim premazima za 2026.</div>
+                        <div class="blog-excerpt">Betonski efekti, metalik završnici i organske teksture — šta dominira ovogodišnjom sezonom unutrašnje dekoracije.</div>
+                        <div class="blog-meta"><i class="bi bi-clock"></i> 7 min · Mar 2026</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-2">
+                <a href="blog-post.html" class="blog-card">
+                    <div class="blog-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=600&q=80" alt="" class="blog-img">
+                        <span class="blog-cat-badge">DIY</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-title">Priprema zidova za krečenje: korak po korak</div>
+                        <div class="blog-excerpt">Dobra priprema je 80% posla. Otkrijte koje korake nikako ne smete preskočiti ako želite savršen rezultat.</div>
+                        <div class="blog-meta"><i class="bi bi-clock"></i> 4 min · Mar 2026</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-3">
+                <a href="blog-post.html" class="blog-card">
+                    <div class="blog-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80" alt="" class="blog-img">
+                        <span class="blog-cat-badge">Dekoracija</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-title">Akcentni zidovi: kako odabrati pravu nijansu</div>
+                        <div class="blog-excerpt">Jedan zid druge boje može potpuno transformisati prostoriju. Saznajte pravila odabira, kontrasta i kombinacija.</div>
+                        <div class="blog-meta"><i class="bi bi-clock"></i> 5 min · Feb 2026</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-1">
+                <a href="blog-post.html" class="blog-card">
+                    <div class="blog-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="" class="blog-img">
+                        <span class="blog-cat-badge">Profesionalno</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-title">Kako pravilno koristiti airless prskalicu</div>
+                        <div class="blog-excerpt">Airless prskanje štedi vreme i daje ravnomerniji premaz. Vodič za profesionalce i napredne DIY entuzijaste.</div>
+                        <div class="blog-meta"><i class="bi bi-clock"></i> 6 min · Feb 2026</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-2">
+                <a href="blog-post.html" class="blog-card">
+                    <div class="blog-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="" class="blog-img">
+                        <span class="blog-cat-badge">Saveti</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-title">Fasada: kada i kako je vreme za renoviranje</div>
+                        <div class="blog-excerpt">Znakovi da je vašoj fasadi potrebna pažnja i kako odabrati pravi fasadni sistem — od prajmera do finišnog premaza.</div>
+                        <div class="blog-meta"><i class="bi bi-clock"></i> 5 min · Jan 2026</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 reveal reveal-delay-3">
+                <a href="blog-post.html" class="blog-card">
+                    <div class="blog-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?w=600&q=80" alt="" class="blog-img">
+                        <span class="blog-cat-badge">DIY</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-title">Dekorativna boja u kući: 7 tehnika koje možete sami</div>
+                        <div class="blog-excerpt">Od sunđer efekta do marble look — ove tehnike nanošenja dekorativnih boja ne zahtevaju profesionalca.</div>
+                        <div class="blog-meta"><i class="bi bi-clock"></i> 9 min · Jan 2026</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mt-5 reveal">
+            <button style="background:transparent;border:1.5px solid rgba(200,184,154,0.5);color:var(--muted);padding:0.85rem 2rem;font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;">
+                Učitaj više tekstova <i class="bi bi-arrow-down"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="newsletter-bar">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <h2>Pratite Maxima Blog</h2>
+                <p style="color:rgba(20,18,16,0.65);margin-top:0.5rem;">Novi saveti svake nedelje — direktno u vaš inbox.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="nl-form">
+                    <input type="email" placeholder="Vaša email adresa...">
+                    <button>Prijavite se <i class="bi bi-send"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4"><div class="footer-brand">MAXIMA</div><p style="font-size:0.83rem;color:var(--muted);margin-top:0.5rem;line-height:1.6;">Lider u bojama i dekorativnim premazima u Srbiji.</p><div style="display:flex;gap:0.75rem;margin-top:1.5rem;"><a href="#" class="social-btn"><i class="bi bi-facebook"></i></a><a href="#" class="social-btn"><i class="bi bi-instagram"></i></a><a href="#" class="social-btn"><i class="bi bi-youtube"></i></a></div></div>
+            <div class="col-sm-4 col-lg-2"><div class="footer-heading">Proizvodi</div><a href="colorplast.html" class="footer-link">ColorPlast</a><a href="maxidecor.html" class="footer-link">MaxiDecor-Aura</a><a href="maxidis.html" class="footer-link">MaxiDis</a><a href="roloacril.html" class="footer-link">RoloAkril</a></div>
+            <div class="col-sm-4 col-lg-2"><div class="footer-heading">Kompanija</div><a href="onama.html" class="footer-link">O nama</a><a href="akademija.html" class="footer-link">Akademija</a><a href="blog.html" class="footer-link" style="color:var(--gold);">Blog</a><a href="kontakt.html" class="footer-link">Kontakt</a></div>
+            <div class="col-sm-4 col-lg-4"><div class="footer-heading">Kontakt</div><p style="font-size:0.88rem;color:var(--muted);line-height:2;"><i class="bi bi-geo-alt" style="color:var(--gold);"></i> Beograd, Srbija<br><i class="bi bi-telephone" style="color:var(--gold);"></i> +381 11 123 4567<br><i class="bi bi-envelope" style="color:var(--gold);"></i> info@maxima.rs</p></div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 Maxima. Sva prava zadržana.</span><div style="display:flex;gap:1.5rem;"><a href="#" style="color:var(--muted);text-decoration:none;font-size:0.78rem;">Politika privatnosti</a></div></div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const nav=document.getElementById('mainNav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+    const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active');}));
+</script>
+</body>
+</html>

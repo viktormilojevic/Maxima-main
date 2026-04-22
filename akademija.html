@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademija — Maxima</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root{--gold:#E8A020;--gold-dark:#B87D10;--ink:#141210;--warm-white:#FDFAF5;--cream:#F5EDD8;--stone:#C8B89A;--muted:#7A6E62;--card-bg:#FEFCF8;}
+        *{margin:0;padding:0;box-sizing:border-box;} html{scroll-behavior:smooth;}
+        body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--ink);overflow-x:hidden;}
+        .palette-strip{display:flex;height:6px;} .palette-strip span{flex:1;}
+        .navbar{background:rgba(253,250,245,0.95);backdrop-filter:blur(18px);border-bottom:1px solid rgba(232,160,32,0.15);padding:0.9rem 0;position:fixed;top:0;left:0;right:0;z-index:1000;transition:box-shadow 0.3s;} .navbar.scrolled{box-shadow:0 4px 40px rgba(20,18,16,0.1);}
+        .navbar-brand{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold)!important;text-decoration:none;letter-spacing:-0.02em;}
+        .nav-link{font-size:0.78rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink)!important;padding:0.5rem 1rem!important;position:relative;transition:color 0.25s;}
+        .nav-link::after{content:'';position:absolute;bottom:0;left:1rem;right:1rem;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.25s;} .nav-link:hover{color:var(--gold-dark)!important;} .nav-link:hover::after{transform:scaleX(1);}
+        .nav-cta{background:var(--gold);color:var(--ink)!important;border-radius:2px;padding:0.45rem 1.2rem!important;font-weight:700;} .nav-cta::after{display:none;}
+
+        .hero{background:var(--gold);padding:10rem 0 6rem;position:relative;overflow:hidden;}
+        .hero::before{content:'AKA';position:absolute;right:-2rem;top:50%;transform:translateY(-50%);font-family:'Playfair Display',serif;font-size:16rem;font-weight:900;color:rgba(20,18,16,0.06);line-height:1;pointer-events:none;}
+        .hero-eyebrow{font-size:0.7rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:rgba(20,18,16,0.55);display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;animation:fadeUp 0.8s both;}
+        .hero-eyebrow::before{content:'';width:35px;height:2px;background:var(--ink);display:block;}
+        .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5rem);font-weight:900;color:var(--ink);line-height:1;animation:fadeUp 0.8s 0.1s both;}
+        .hero-sub{font-size:1rem;color:rgba(20,18,16,0.6);font-weight:300;line-height:1.75;max-width:500px;margin-top:1.2rem;animation:fadeUp 0.8s 0.2s both;}
+        .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;animation:fadeUp 0.8s 0.3s both;}
+        .btn-dark{background:var(--ink);color:var(--gold);border:none;padding:0.9rem 2rem;font-weight:700;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;transition:opacity 0.2s;} .btn-dark:hover{opacity:0.85;color:var(--gold);}
+        .btn-outline-dark{background:transparent;color:var(--ink);border:1.5px solid rgba(20,18,16,0.3);padding:0.9rem 2rem;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:all 0.25s;} .btn-outline-dark:hover{border-color:var(--ink);background:rgba(20,18,16,0.07);color:var(--ink);}
+
+        .stats-row{background:var(--ink);padding:2.5rem 0;}
+        .stat-item{text-align:center;}
+        .stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--gold);line-height:1;}
+        .stat-lbl{font-size:0.68rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--stone);margin-top:0.3rem;}
+        .stat-div{width:1px;background:rgba(200,184,154,0.15);align-self:stretch;margin:0.3rem 0;}
+
+        .courses-section{padding:6rem 0;background:var(--warm-white);}
+        .course-card{background:var(--card-bg);border:1px solid rgba(200,184,154,0.25);border-radius:4px;overflow:hidden;height:100%;transition:transform 0.3s,box-shadow 0.3s;}
+        .course-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(20,18,16,0.1);}
+        .course-header{padding:2rem;border-bottom:1px solid rgba(200,184,154,0.2);}
+        .course-level{font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;}
+        .course-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.4rem;}
+        .course-desc{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+        .course-body{padding:1.5rem;}
+        .course-detail{display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:var(--muted);margin-bottom:0.6rem;}
+        .course-detail i{color:var(--gold);font-size:0.9rem;}
+        .course-footer{padding:1.5rem;border-top:1px solid rgba(200,184,154,0.2);display:flex;justify-content:space-between;align-items:center;}
+        .course-price{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--ink);}
+        .course-price span{font-size:0.75rem;font-weight:400;color:var(--muted);}
+        .btn-enroll{background:var(--gold);color:var(--ink);border:none;padding:0.55rem 1.2rem;font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:background 0.2s;text-decoration:none;} .btn-enroll:hover{background:var(--gold-dark);color:var(--ink);}
+
+        .how-section{background:var(--cream);padding:6rem 0;}
+        .how-step{display:flex;gap:1.5rem;align-items:flex-start;padding:1.5rem 0;border-bottom:1px solid rgba(200,184,154,0.3);} .how-step:last-child{border-bottom:none;}
+        .how-num{width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--ink);font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+        .how-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:0.3rem;}
+        .how-text{font-size:0.85rem;color:var(--muted);line-height:1.65;}
+
+        .cert-section{background:var(--ink);padding:6rem 0;}
+        .cert-card{background:rgba(253,250,245,0.05);border:1px solid rgba(200,184,154,0.12);border-radius:4px;padding:2rem;text-align:center;transition:background 0.3s,transform 0.3s;} .cert-card:hover{background:rgba(253,250,245,0.09);transform:translateY(-4px);}
+        .cert-icon{font-size:2rem;color:var(--gold);margin-bottom:1rem;}
+        .cert-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--warm-white);margin-bottom:0.5rem;}
+        .cert-text{font-size:0.83rem;color:var(--stone);line-height:1.65;}
+
+        footer{background:#0D0B0A;padding:4rem 0 2rem;color:var(--stone);}
+        .footer-brand{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gold);}
+        .footer-heading{font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm-white);margin-bottom:1.2rem;}
+        .footer-link{display:block;font-size:0.88rem;color:var(--muted);text-decoration:none;margin-bottom:0.5rem;transition:color 0.2s;} .footer-link:hover{color:var(--gold);}
+        .social-btn{width:38px;height:38px;border:1px solid rgba(200,184,154,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:1rem;transition:all 0.25s;} .social-btn:hover{border-color:var(--gold);color:var(--gold);}
+        .footer-bottom{border-top:1px solid rgba(200,184,154,0.1);margin-top:3rem;padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:0.78rem;color:var(--muted);}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+        .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;} .reveal.visible{opacity:1;transform:translateY(0);}
+        .reveal-delay-1{transition-delay:0.1s;} .reveal-delay-2{transition-delay:0.2s;} .reveal-delay-3{transition-delay:0.3s;}
+        .section-eyebrow{font-size:0.72rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-dark);display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;}
+        .section-title{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:var(--ink);}
+    </style>
+</head>
+<body>
+<div class="palette-strip" aria-hidden="true">
+    <span style="background:#E8C4A0"></span><span style="background:#D4A574"></span>
+    <span style="background:#B8860B"></span><span style="background:#E8A020"></span>
+    <span style="background:#F5C55A"></span><span style="background:#A0C4A0"></span>
+    <span style="background:#7BAFC8"></span><span style="background:#C8A0C0"></span>
+    <span style="background:#E87060"></span><span style="background:#6080C8"></span>
+    <span style="background:#A8B8C8"></span><span style="background:#D4C8A0"></span>
+</div>
+<nav class="navbar navbar-expand-lg" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">MAXIMA</a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="index.html#products">Proizvodi</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#colors">Boje</a></li>
+                <li class="nav-item"><a class="nav-link" href="maxidecor.html">MaxiDecor</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#mix">Mix Centri</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item ms-lg-2"><a class="nav-link nav-cta" href="akademija.html">Akademija</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <p class="hero-eyebrow">Obrazovanje & Sertifikacija</p>
+        <h1 class="hero-title">Maxima<br>Akademija</h1>
+        <p class="hero-sub">Naučite zanate i tehnike od vodećih stručnjaka u industriji boja. Besplatne i premium obuke za majstore, dizajnere i entuzijaste.</p>
+        <div class="hero-actions">
+            <a href="#kursevi" class="btn-dark"><i class="bi bi-mortarboard"></i> Pregledaj kurseve</a>
+            <a href="kontakt.html" class="btn-outline-dark"><i class="bi bi-telephone"></i> Kontaktirajte nas</a>
+        </div>
+    </div>
+</section>
+
+<div class="stats-row">
+    <div class="container"><div class="row align-items-center text-center g-0">
+        <div class="col stat-item"><div class="stat-num">3,200+</div><div class="stat-lbl">Polaznika godišnje</div></div>
+        <div class="col-auto stat-div"></div>
+        <div class="col stat-item"><div class="stat-num">18</div><div class="stat-lbl">Aktivnih kurseva</div></div>
+        <div class="col-auto stat-div"></div>
+        <div class="col stat-item"><div class="stat-num">12</div><div class="stat-lbl">Lokacija u Srbiji</div></div>
+        <div class="col-auto stat-div"></div>
+        <div class="col stat-item"><div class="stat-num">97%</div><div class="stat-lbl">Zadovoljnih polaznika</div></div>
+    </div></div>
+</div>
+
+<section class="courses-section" id="kursevi">
+    <div class="container">
+        <div class="text-center mb-5 reveal">
+            <p class="section-eyebrow justify-content-center">Program obuke</p>
+            <h2 class="section-title">Izaberite kurs koji vam odgovara</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+                <div class="course-card">
+                    <div class="course-header" style="background:linear-gradient(135deg,var(--cream),var(--warm-white));">
+                        <div class="course-level" style="color:var(--gold-dark);">&#9679; Početni nivo</div>
+                        <div class="course-name">Osnove unutrašnjeg bojenja</div>
+                        <div class="course-desc">Priprema podloge, odabir boje, tehnike nanošenja valjkom i četkom — sve što treba da znate za prvu sobu.</div>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-detail"><i class="bi bi-clock"></i> Trajanje: 1 dan (8h)</div>
+                        <div class="course-detail"><i class="bi bi-people"></i> Maks. 12 polaznika</div>
+                        <div class="course-detail"><i class="bi bi-geo-alt"></i> Beograd · Novi Sad · Niš</div>
+                        <div class="course-detail"><i class="bi bi-calendar3"></i> Svake prve subote u mesecu</div>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">Besplatno <span>/ po polazniku</span></div>
+                        <a href="kontakt.html" class="btn-enroll">Prijavite se</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+                <div class="course-card" style="border:2px solid var(--gold);">
+                    <div class="course-header" style="background:var(--gold);">
+                        <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(20,18,16,0.5);margin-bottom:0.5rem;">&#9733; Najpopularniji</div>
+                        <div class="course-level" style="color:rgba(20,18,16,0.6);">&#9679; Srednji nivo</div>
+                        <div class="course-name">Dekorativne boje & tehnike</div>
+                        <div class="course-desc">MaxiDecor, betonski efekat, venetian stucco i svilena tekstura — naučite da kreirate premium enterijere.</div>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-detail"><i class="bi bi-clock"></i> Trajanje: 2 dana (16h)</div>
+                        <div class="course-detail"><i class="bi bi-people"></i> Maks. 8 polaznika</div>
+                        <div class="course-detail"><i class="bi bi-geo-alt"></i> Beograd · Novi Sad</div>
+                        <div class="course-detail"><i class="bi bi-calendar3"></i> Dva puta mesečno</div>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">4,900 RSD <span>/ po polazniku</span></div>
+                        <a href="kontakt.html" class="btn-enroll">Prijavite se</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+                <div class="course-card">
+                    <div class="course-header" style="background:linear-gradient(135deg,var(--ink),#2A2420);">
+                        <div class="course-level" style="color:var(--stone);">&#9679; Profesionalni nivo</div>
+                        <div class="course-name" style="color:var(--warm-white);">Fasadni sistemi & Airless</div>
+                        <div class="course-desc" style="color:var(--stone);">Kompletan kurs fasadne sanacije, airless prskanja i primene fasadnih sistema za profesionalne majstore.</div>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-detail"><i class="bi bi-clock"></i> Trajanje: 3 dana (24h)</div>
+                        <div class="course-detail"><i class="bi bi-people"></i> Maks. 6 polaznika</div>
+                        <div class="course-detail"><i class="bi bi-geo-alt"></i> Beograd</div>
+                        <div class="course-detail"><i class="bi bi-calendar3"></i> Jednom mesečno</div>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">9,800 RSD <span>/ po polazniku</span></div>
+                        <a href="kontakt.html" class="btn-enroll">Prijavite se</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+                <div class="course-card">
+                    <div class="course-header" style="background:linear-gradient(135deg,#D0E8F0,#B8D4E0);">
+                        <div class="course-level" style="color:#2C5F8A;">&#9679; Specijalistički</div>
+                        <div class="course-name">MAXIMIX — sistem mešanja boja</div>
+                        <div class="course-desc">Naučite kako radi MAXIMIX sistem, kako odabirati i kombinovati nijanse i kako raditi sa klijentima na odabiru boja.</div>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-detail"><i class="bi bi-clock"></i> Trajanje: 1 dan (6h)</div>
+                        <div class="course-detail"><i class="bi bi-people"></i> Maks. 10 polaznika</div>
+                        <div class="course-detail"><i class="bi bi-geo-alt"></i> Online & Beograd</div>
+                        <div class="course-detail"><i class="bi bi-calendar3"></i> Po dogovoru</div>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">Besplatno <span>/ za prodavnice</span></div>
+                        <a href="kontakt.html" class="btn-enroll">Prijavite se</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+                <div class="course-card">
+                    <div class="course-header" style="background:linear-gradient(135deg,#DDF0DD,#C0DEC0);">
+                        <div class="course-level" style="color:#3B6D11;">&#9679; Online</div>
+                        <div class="course-name">DIY Bojenje: Online kurs</div>
+                        <div class="course-desc">Kompletan online kurs za vlasnike kuća koji žele sami da renoviraju. Video lekcije, PDF vodiči i konsultacije.</div>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-detail"><i class="bi bi-clock"></i> Trajanje: 5h video materijala</div>
+                        <div class="course-detail"><i class="bi bi-play-circle"></i> Dostupno odmah</div>
+                        <div class="course-detail"><i class="bi bi-globe"></i> Online platforma</div>
+                        <div class="course-detail"><i class="bi bi-infinity"></i> Doživotni pristup</div>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">1,990 RSD <span>/ jednom</span></div>
+                        <a href="kontakt.html" class="btn-enroll">Kupite kurs</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+                <div class="course-card" style="border:1.5px dashed rgba(200,184,154,0.5);display:flex;align-items:center;justify-content:center;min-height:300px;">
+                    <div style="text-align:center;padding:2rem;">
+                        <i class="bi bi-plus-circle" style="font-size:2rem;color:var(--stone);"></i>
+                        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-top:1rem;margin-bottom:0.5rem;">Kurs po meri</div>
+                        <div style="font-size:0.83rem;color:var(--muted);line-height:1.65;margin-bottom:1.5rem;">Organizujemo obuke prilagođene vašoj firmi, ekipi ili posebnim potrebama.</div>
+                        <a href="kontakt.html" style="background:transparent;border:1.5px solid rgba(200,184,154,0.5);color:var(--muted);padding:0.55rem 1.2rem;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border-radius:2px;text-decoration:none;transition:all 0.2s;">Kontaktirajte nas</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how-section">
+    <div class="container"><div class="row g-5">
+        <div class="col-lg-4 reveal">
+            <p class="section-eyebrow"><span style="background:var(--gold);display:block;width:30px;height:2px;"></span>Kako funkcioniše</p>
+            <h2 class="section-title">Od prijave<br>do sertifikata</h2>
+            <p style="font-size:0.9rem;color:var(--muted);line-height:1.75;margin-top:1rem;">Proces prijavljivanja je jednostavan — prijavite se, dođite i naučite nešto novo.</p>
+        </div>
+        <div class="col-lg-8 reveal reveal-delay-1">
+            <div class="how-step"><div class="how-num">1</div><div><div class="how-title">Odaberite kurs</div><div class="how-text">Pregledajte naš program i odaberite kurs koji odgovara vašem nivou znanja i ciljevima. Besplatni kursevi zahtevaju samo prijavu, premium kursevi i online plaćanje.</div></div></div>
+            <div class="how-step"><div class="how-num">2</div><div><div class="how-title">Prijavite se</div><div class="how-text">Popunite formular za prijavu ili nas kontaktirajte telefonom. Potvrdu ćete dobiti na email sa svim detaljima o terminu, lokaciji i materijalima.</div></div></div>
+            <div class="how-step"><div class="how-num">3</div><div><div class="how-title">Prisustvujte obuci</div><div class="how-text">Praktična nastava u malim grupama. Svi materijali (boje, alat, podloge) obezbeđeni su od strane Maxima Akademije. Donesite samo radnu odeću.</div></div></div>
+            <div class="how-step"><div class="how-num">4</div><div><div class="how-title">Dobijte sertifikat</div><div class="how-text">Po završetku kurseva dobijate Maxima sertifikat koji potvrđuje vaše znanje i veštine. Prepoznat od strane vodećih izvođača radova i investitora u regionu.</div></div></div>
+        </div>
+    </div></div>
+</section>
+
+<section class="cert-section">
+    <div class="container">
+        <div class="text-center mb-5 reveal">
+            <p style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Prednosti</p>
+            <h2 style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--warm-white);">Zašto Maxima Akademija?</h2>
+        </div>
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-1"><div class="cert-card"><div class="cert-icon"><i class="bi bi-award"></i></div><div class="cert-title">Priznat sertifikat</div><div class="cert-text">Sertifikat koji prepoznaju izvođači i investitori širom Srbije.</div></div></div>
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-2"><div class="cert-card"><div class="cert-icon"><i class="bi bi-person-workspace"></i></div><div class="cert-title">Mali grupe</div><div class="cert-text">Maksimalno 12 polaznika — individualna pažnja i direktan rad sa trenerom.</div></div></div>
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-3"><div class="cert-card"><div class="cert-icon"><i class="bi bi-tools"></i></div><div class="cert-title">Materijali uključeni</div><div class="cert-text">Sve boje, alati i podloge su obezbeđeni. Donesite samo sebe.</div></div></div>
+            <div class="col-sm-6 col-lg-3 reveal reveal-delay-3"><div class="cert-card"><div class="cert-icon"><i class="bi bi-headset"></i></div><div class="cert-title">Podrška posle kursa</div><div class="cert-text">Pristup Maxima strucnoj podrsci i zajednici polaznika na godinu dana.</div></div></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4"><div class="footer-brand">MAXIMA</div><p style="font-size:0.83rem;color:var(--muted);margin-top:0.5rem;line-height:1.6;">Lider u bojama i dekorativnim premazima u Srbiji.</p><div style="display:flex;gap:0.75rem;margin-top:1.5rem;"><a href="#" class="social-btn"><i class="bi bi-facebook"></i></a><a href="#" class="social-btn"><i class="bi bi-instagram"></i></a><a href="#" class="social-btn"><i class="bi bi-youtube"></i></a></div></div>
+            <div class="col-sm-4 col-lg-2"><div class="footer-heading">Proizvodi</div><a href="colorplast.html" class="footer-link">ColorPlast</a><a href="maxidecor.html" class="footer-link">MaxiDecor-Aura</a><a href="maxidis.html" class="footer-link">MaxiDis</a><a href="roloacril.html" class="footer-link">RoloAkril</a></div>
+            <div class="col-sm-4 col-lg-2"><div class="footer-heading">Kompanija</div><a href="onama.html" class="footer-link">O nama</a><a href="akademija.html" class="footer-link" style="color:var(--gold);">Akademija</a><a href="blog.html" class="footer-link">Blog</a><a href="kontakt.html" class="footer-link">Kontakt</a></div>
+            <div class="col-sm-4 col-lg-4"><div class="footer-heading">Kontakt</div><p style="font-size:0.88rem;color:var(--muted);line-height:2;"><i class="bi bi-geo-alt" style="color:var(--gold);"></i> Beograd, Srbija<br><i class="bi bi-telephone" style="color:var(--gold);"></i> +381 11 123 4567<br><i class="bi bi-envelope" style="color:var(--gold);"></i> akademija@maxima.rs</p></div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 Maxima. Sva prava zadržana.</span><div style="display:flex;gap:1.5rem;"><a href="#" style="color:var(--muted);text-decoration:none;font-size:0.78rem;">Politika privatnosti</a></div></div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const nav=document.getElementById('mainNav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+    const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
